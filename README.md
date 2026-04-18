@@ -1,4 +1,4 @@
-# 🌌 ADVERSE™ - Personal Portofolio v2.0
+# 🌌 ADVERSE™ - Personal Portofolio v1.0
 
 > **Modern, Elegance, and Cosmic Web Experience.**
 > Bangun dengan **Tailwind CSS**, **AOS (Animate On Scroll)**, dan sentuhan energi kosmik.
@@ -6,7 +6,7 @@
 ---
 
 ## 🚀 Overview
-
+https://mprdyi.github.io/porto/
 Ini adalah repositori resmi untuk website portofolio pribadi saya. Website ini dirancang untuk menampilkan perjalanan profesional saya sebagai seorang **Informatics Engineering Student** dan **Full-Stack Web Developer**. Fokus utama dari project ini adalah pada estetika visual, performa yang ringan, dan *user experience* yang halus.
 
 ---
