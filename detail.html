@@ -1,0 +1,461 @@
+<!doctype html>
+<html class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  
+    <style type="text/tailwindcss">
+      :root {
+    --primary-color: #8a2be2;
+    --primary-light: #b26aff;
+    --primary-dark: #6b14c3;
+    --accent-color: #ff7b9c;
+    --text-light: #ffffff;
+    --text-muted: #c3c3e6;
+    --background-dark: #0a0a23;
+    --background-darker: #050514;
+    --card-bg: rgba(25, 25, 65, 0.7);
+    --border-color: rgba(138, 43, 226, 0.3);
+    --glass-bg: rgba(25, 25, 65, 0.2);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.36);
+      }
+      @theme {
+        --color-clifford: #da373d;
+        --color-primary: #8a2be2;
+        --breakpoint-2xl: 1320px;
+        --color-darker: #0a0a23;
+        --color-secondary:#6474Bb;
+    
+      }
+
+      @utility container {
+      margin-inline: auto;
+      padding-inline: 1rem;
+    }
+ 
+    body{
+      font-family:'Outfit', sans-serif;
+      background:#050514;
+      font-size:14px;
+    }
+    .navbar-fixed{
+      position: fixed;
+      z-index: 9999;
+      /*background-color:rgba(22, 21, 21, 0.1);*/
+      background-color:transparent;
+      backdrop-filter: blur(5px);
+      box-shadow: inset 0 -1px 0 0 rgba(70, 69, 69, 0.2);
+    }
+    .hamburger-active >span:nth-child(1){
+      transform: rotate(45deg);
+    }
+    .hamburger-active >span:nth-child(2){
+      opacity: 0;
+    }
+    .hamburger-active >span:nth-child(3){
+      transform: rotate(-45deg);
+    }
+    .cosmic-bg {
+  background:
+    radial-gradient(circle at 70% 60%, rgba(140, 82, 255, 0.15), transparent 84%),
+    radial-gradient(circle at 65% 60%, rgba(88, 101, 242, 0.12), transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(2, 2, 2, 0.08), transparent 40%),
+    linear-gradient(180deg, #05010f 0%, #070114 40%, #04010a 100%);
+}
+.primary-btn{
+  background: linear-gradient(45deg, var(--primary-dark), var(--primary-color));
+    color: var(--text-light);
+    box-shadow: 0 4px 15px rgba(138, 43, 226, 0.4);
+}
+.section-dark {
+  background: linear-gradient(180deg, #05010f 0%, #070114 100%);
+}
+
+.section-gradient {
+  background: linear-gradient(135deg, #0a0a23 0%, #120a35 100%);
+}
+
+.section-glow {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(138,43,226,0.2), transparent 60%),
+    linear-gradient(180deg, #04010a 0%, #0b0520 100%);
+}
+
+.section-soft {
+  background: linear-gradient(180deg, #070114 0%, #0a0a23 100%);
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skill-card{
+  background: rgba(25,25,65,0.6);
+  padding: 2rem;
+  text-align: center;
+  border-radius: 1rem;
+  border: 1px solid rgba(138,43,226,0.3);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+}
+
+.skill-card:hover{
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(138,43,226,0.5);
+  border-color: var(--primary-color);
+}
+
+.journey-card{
+  background: rgba(25,25,65,0.5);
+  padding: 1.8rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(138,43,226,0.3);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+}
+
+.journey-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(138,43,226,0.4);
+  border-color: var(--primary-color);
+}
+
+
+.cert-card {
+  background: #16112b;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(168,85,247,0.2);
+  transition: 0.3s ease;
+}
+.cert-card:hover {
+  border-color: #a855f7;
+  transform: translateY(-6px);
+}
+
+.typing-text::after {
+  content: "";
+  animation: typing 12s infinite;
+  border-right: 3px solid #a78bfa; /* Warna kursor violet */
+  padding-right: 5px;
+}
+
+
+    </style>
+  </head>
+  <body>
+     <!-- header start-->
+<header class="absolute top-0 left-0 w-full bg-transparent flex items-center z-10">
+<div class="container">
+  <div class="flex items-center justify-between relative">
+    <div class="px-4">
+      <a href="#home" class="text-bold text-primary text-lg block py-6">ADVERSE™</a>
+    </div>
+    <div class="flex item-center px-4">
+      <button id="hamburger" name="hamburger" type="button" class="block absolute right-4 lg:hidden -my-5">
+        <span class="w-[30px] h-[2px] my-2 block bg-primary origin-top-left  transition duration-300 ease-in-out"></span>
+        <span class="w-[30px] h-[2px] my-2 block bg-primary transition duration-300 ease-in-out"></span>
+        <span class="w-[30px] h-[2px] my-2 block bg-primary origin-bottom-left transition duration-300 ease-in-out"></span>
+      </button>
+      <nav id="nav-menu" class="hidden fixed top-18 right-0 h-screen w-screen
+      bg-black/90 backdrop-blur shadow-lg z-[9999]  lg:block lg:static lg:h-auto lg:w-auto
+      lg:bg-transparent lg:shadow-none lg:static">
+        <ul class="block pt-32 lg:flex lg:pt-0 text-white">
+          <li class="group">
+            <a href="index.html" class="flex justify-center text-base py-2 mx-8 lg:mx-5  group-hover:text-primary">Home</a>
+          </li>
+          <li class="group">
+            <a href="index.html" class="flex justify-center text-base py-2 mx-8 lg:mx-5  group-hover:text-primary">About</a>
+          </li>
+          <li class="group">
+            <a href="index.html" class="flex justify-center text-base py-2 mx-8 lg:mx-5  group-hover:text-primary">Journey</a>
+          </li>
+          <li class="group">
+            <a href="index.html" class="flex justify-center text-base py-2 mx-8 lg:mx-5  group-hover:text-primary">Skill</a>
+          </li>
+          <li class="group">
+            <a href="index.html" class="flex justify-center text-base  py-2 mx-8  lg:mx-5  group-hover:text-primary">Certificate</a>
+          </li>
+          <li class="group">
+            <a href="index.html" class="flex justify-center text-base py-2 mx-8 lg:mx-5 group-hover:text-primary">Project</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+</header>
+<!-- header end-->
+<main class="cosmic-bg overflow-hidden">
+  <section id="project-hero" class="pt-36 pb-20 relative">
+    <div class="container">
+      <div class="flex flex-wrap items-center">
+        <div class="w-full px-4 lg:w-1/2" data-aos="fade-right">
+          <div class="flex items-center gap-2 mb-6">
+            <span class="px-4 py-1.5 rounded-full bg-violet-500/20 border border-violet-500/40 text-violet-400 text-xs font-bold uppercase tracking-widest shadow-[0_0_15px_rgba(138,43,226,0.3)]">
+              Deskripsi-project
+            </span>
+          </div>
+          <h1 class="text-3xl lg:text-5xl font-extrabold text-white mb-6 leading-tight">
+           SmartAttendance<span class="text-violet-500"> Pro</span>
+          </h1>
+          <p class="text-slate-300 text-lg leading-relaxed mb-8 border-l-4 border-violet-600 pl-6 bg-violet-500/5 py-4 rounded-r-xl">
+            Aplikasi absensi ini dibangun berdasarkan permasalahan nyata di <span class="text-white font-bold"> SMAN 9 Cirebon </span>, dimana setiap guru piket berkeliling setiap kelas untuk mendapatkan data ketidakhadiran secara manual. 
+           . Aplikasi ini ada 2x update V1.0 Qr Code yang diterapkan di Gerbang, dan V2.0 Face-Recognition yang diterapkan di lingkungan sekolah.
+          </p>
+          <div class="flex flex-wrap gap-3 mb-10">
+             <span class="bg-slate-900/80 border border-white/10 px-4 py-2 rounded-lg text-sm text-slate-300 flex items-center gap-2 hover:border-violet-500 transition">
+               <span class="text-violet-500">⚡</span> Scan ≤ 2 Detik
+             </span>
+             <span class="bg-slate-900/80 border border-white/10 px-4 py-2 rounded-lg text-sm text-slate-300 flex items-center gap-2 hover:border-violet-500 transition">
+               <span class="text-violet-500">🤖</span> Auto-Alpa Otomatis
+             </span>
+             <span class="bg-slate-900/80 border border-white/10 px-4 py-2 rounded-lg text-sm text-slate-300 flex items-center gap-2 hover:border-violet-500 transition">
+               <span class="text-violet-500">☁️</span> G-Drive Backup
+             </span>
+          </div>
+        </div>
+
+        <div class="w-full px-4 lg:w-1/2" data-aos="fade-left">
+          <div class="relative group cursor-none overflow-hidden rounded-3xl border-2 border-violet-500/30 shadow-[0_0_50px_rgba(138,43,226,0.2)]">
+            <img src="img/project/absensi.png" alt="Preview App" class="w-full transition duration-700 group-hover:scale-110 group-hover:blur-sm">
+            <div class="absolute inset-0 bg-violet-900/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 backdrop-blur-[2px]">
+              <div class="bg-white text-violet-900 font-bold px-8 py-4 rounded-full shadow-2xl transform translate-y-10 group-hover:translate-y-0 transition duration-500 flex items-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                 <a href="https://absensi-sma9-cirebon.my.id/login" target="_blank">Lihat Preview</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 section-glow">
+    <div class="container">
+      <div class="text-center mb-16" data-aos="fade-up">
+        <h2 class="text-4xl font-bold text-white mb-4 italic">🔥 Fitur Utama</h2>
+        <p class="text-slate-400">Teknologi mutakhir untuk ekosistem pendidikan digital.</p>
+        <div class="w-24 h-1 bg-violet-600 mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="journey-card group" data-aos="fade-up">
+          <div class="w-14 h-14 bg-violet-500/20 rounded-2xl flex items-center justify-center text-3xl mb-6 border border-violet-500/30 group-hover:bg-violet-500 transition duration-500 group-hover:text-white">📌</div>
+          <h4 class="text-xl font-bold text-white mb-3">Absensi Otomatis</h4>
+          <ul class="text-slate-400 text-sm space-y-2">
+            <li>• Scan QR via kamera perangkat</li>
+            <li>• Penentuan status real-time</li>
+            <li>• Edit absensi hari berjalan</li>
+            <li>• Sistem proteksi double-scan</li>
+          </ul>
+        </div>
+        <div class="journey-card group" data-aos="fade-up" data-aos-delay="100">
+          <div class="w-14 h-14 bg-violet-500/20 rounded-2xl flex items-center justify-center text-3xl mb-6 border border-violet-500/30 group-hover:bg-violet-500 transition duration-500 group-hover:text-white">📲</div>
+          <h4 class="text-xl font-bold text-white mb-3">WhatsApp Gateway</h4>
+          <ul class="text-slate-400 text-sm space-y-2">
+            <li>• Notifikasi otomatis ke Wali Kelas</li>
+            <li>• List siswa terlambat terjadwal</li>
+            <li>• Notifikasi izin & sakit instan</li>
+            <li>• Terintegrasi Fonnte API</li>
+          </ul>
+        </div>
+        <div class="journey-card group" data-aos="fade-up" data-aos-delay="200">
+          <div class="w-14 h-14 bg-violet-500/20 rounded-2xl flex items-center justify-center text-3xl mb-6 border border-violet-500/30 group-hover:bg-violet-500 transition duration-500 group-hover:text-white">📊</div>
+          <h4 class="text-xl font-bold text-white mb-3">Data & Visualisasi</h4>
+          <ul class="text-slate-400 text-sm space-y-2">
+            <li>• Statistik kehadiran real-time</li>
+            <li>• Top 10 siswa terlambat</li>
+            <li>• Rekap bulanan & semester</li>
+            <li>• Upload CSV, Ekspor PDF Siap Cetak</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 section-soft relative">
+    <div class="container">
+      <div class="flex flex-wrap items-center">
+        <div class="w-full lg:w-2/5 px-4 mb-12 lg:mb-0" data-aos="fade-right">
+          <h2 class="text-3xl font-bold text-white mb-6 underline decoration-violet-500 decoration-4">👥 Multi-Role Access System</h2>
+          <p class="text-slate-400 mb-6 leading-relaxed">
+            Keamanan data adalah prioritas. Kami menerapkan <span class="text-violet-400">Role-Based Access Control (RBAC)</span> yang memastikan setiap user hanya mengakses data sesuai tanggung jawabnya.
+          </p>
+          <div class="p-6 bg-violet-500/10 border border-violet-500/20 rounded-2xl italic text-slate-300">
+            "Setiap role memiliki kontrol akses yang terproteksi untuk menjaga kerahasiaan data siswa dan guru."
+          </div>
+        </div>
+        
+        <div class="w-full lg:w-3/5 px-4" data-aos="fade-left">
+          <div class="overflow-hidden rounded-2xl border border-white/10 shadow-2xl backdrop-blur-xl">
+            <table class="w-full text-left">
+              <thead class="bg-violet-600/30 text-white">
+                <tr>
+                  <th class="p-5 font-bold uppercase tracking-widest text-xs">Role User</th>
+                  <th class="p-5 font-bold uppercase tracking-widest text-xs">Hak Akses Utama</th>
+                </tr>
+              </thead>
+              <tbody class="text-slate-300">
+                <tr class="border-b border-white/5 hover:bg-white/5 transition">
+                  <td class="p-5 font-bold text-violet-400">Admin (Guru BK)</td>
+                  <td class="p-5">Full Control System & Manajemen Data</td>
+                </tr>
+                <tr class="border-b border-white/5 hover:bg-white/5 transition">
+                  <td class="p-5 font-bold text-violet-400">Guru Piket</td>
+                  <td class="p-5">Absensi Manual & Rekap Harian</td>
+                </tr>
+                <tr class="border-b border-white/5 hover:bg-white/5 transition">
+                  <td class="p-5 font-bold text-violet-400">OSIS / MPK</td>
+                  <td class="p-5">Scan Gerbang & Monitoring Kehadiran</td>
+                </tr>
+                <tr class="border-b border-white/5 hover:bg-white/5 transition">
+                  <td class="p-5 font-bold text-violet-400">Wali Kelas</td>
+                  <td class="p-5">Monitoring Siswa & Approval Izin Digital</td>
+                </tr>
+                <tr class="hover:bg-white/5 transition">
+                  <td class="p-5 font-bold text-violet-400">Koordinator Kelas</td>
+                  <td class="p-5">Validasi Izin & Monitoring Harian Kelas</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 section-glow">
+    <div class="container text-center">
+      <h3 class="text-2xl font-bold text-white mb-12">🛠️ Arsitektur Teknologi</h3>
+      <div class="flex flex-wrap justify-center gap-6" data-aos="zoom-in">
+        <div class="px-8 py-6 rounded-2xl bg-white/5 border border-white/10 hover:border-violet-500 transition duration-300">
+          <p class="text-slate-500 text-xs mb-2 uppercase font-bold tracking-widest">Backend</p>
+          <p class="text-white font-bold text-xl uppercase">Laravel 10</p>
+        </div>
+        <div class="px-8 py-6 rounded-2xl bg-white/5 border border-white/10 hover:border-violet-500 transition duration-300">
+          <p class="text-slate-500 text-xs mb-2 uppercase font-bold tracking-widest">Frontend</p>
+          <p class="text-white font-bold text-xl uppercase">Blade & Boostrap</p>
+        </div>
+        <div class="px-8 py-6 rounded-2xl bg-white/5 border border-white/10 hover:border-violet-500 transition duration-300">
+          <p class="text-slate-500 text-xs mb-2 uppercase font-bold tracking-widest">Scanner</p>
+          <p class="text-white font-bold text-xl uppercase">HTML5 QR Code</p>
+        </div>
+        <div class="px-8 py-6 rounded-2xl bg-white/5 border border-white/10 hover:border-violet-500 transition duration-300">
+          <p class="text-slate-500 text-xs mb-2 uppercase font-bold tracking-widest">Messaging</p>
+          <p class="text-white font-bold text-xl uppercase">Fonnte API</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 relative overflow-hidden">
+    <div class="container">
+      <div class="relative z-10 bg-gradient-to-br from-violet-900/60 to-indigo-950/60 border border-violet-500/40 rounded-[2.5rem] p-12 lg:p-20 text-center backdrop-blur-3xl" data-aos="zoom-in">
+        <div class="absolute -top-10 -left-10 w-32 h-32 bg-violet-500/20 blur-3xl rounded-full"></div>
+        <h2 class="text-4xl font-bold text-white mb-8">Siap Membangun Sistem Sekolah Digital?</h2>
+        <p class="text-slate-400 mb-10 max-w-3xl mx-auto text-lg">
+          SmartAttendance Pro bukan sekadar aplikasi, tapi solusi transformasi untuk institusi pendidikan masa depan. 
+          Telah teruji melalui <span class="text-white italic font-semibold">Blackbox Testing</span> untuk performa maksimal.
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-6">
+          <a href="https://wa.me/6285861864228" class="primary-btn px-12 py-5 rounded-full font-bold text-xl flex items-center justify-center gap-3 transition hover:scale-105 active:scale-95">
+            Mulai Diskusi Project
+          </a>
+          <a href="#project-hero" class="px-12 py-5 rounded-full font-bold text-xl text-white border border-white/20 hover:bg-white/5 transition flex items-center justify-center">
+            Kembali ke Atas
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- footer start -->
+<footer class="relative section-dark border-t border-[rgba(138,43,226,0.3)] fade-in">
+  <div class="container py-16">
+    <div class="grid md:grid-cols-3 gap-10 text-center md:text-left">
+
+      <!-- Brand -->
+      <div>
+        <h2 class="text-2xl font-bold text-violet-400 mb-4">ADVERSE™</h2>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Shaping quiet digital worlds from lines of code,
+          where logic meets creativity in a cosmic flow.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="text-white font-semibold mb-4">Quick Links</h3>
+        <ul class="space-y-2 text-slate-400 text-sm">
+          <li><a href="index.html" class="hover:text-violet-400 transition">Home</a></li>
+          <li><a href="index.html" class="hover:text-violet-400 transition">About</a></li>
+          <li><a href="index.html" class="hover:text-violet-400 transition">Journey</a></li>
+          <li><a href="index.html" class="hover:text-violet-400 transition">Skills</a></li>
+          <li><a href="index.html" class="hover:text-violet-400 transition">Projects</a></li>
+        </ul>
+      </div>
+
+      <!-- Social -->
+      <div>
+        <h3 class="text-white font-semibold mb-4">Connect</h3>
+        <div class="flex justify-center md:justify-start gap-4">
+          <a href="https://www.instagram.com/addymuhamad_12/" class="w-10 h-10 flex items-center justify-center rounded-full 
+          bg-[rgba(25,25,65,0.6)] border border-[rgba(138,43,226,0.3)]
+          hover:bg-primary transition duration-300">
+            <span class="text-white text-sm">IG</span>
+          </a>
+
+          <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full 
+          bg-[rgba(25,25,65,0.6)] border border-[rgba(138,43,226,0.3)]
+          hover:bg-primary transition duration-300">
+            <span class="text-white text-sm">GH</span>
+          </a>
+
+          <a href="https://wa.me/6285861864228??text=Halo%20saya%20tertarik%20dengan%20jasa%20Anda" class="w-10 h-10 flex items-center justify-center rounded-full 
+          bg-[rgba(25,25,65,0.6)] border border-[rgba(138,43,226,0.3)]
+          hover:bg-primary transition duration-300">
+            <span class="text-white text-sm">WA</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="mt-12 pt-6 border-t border-[rgba(138,43,226,0.2)] text-center">
+      <p class="text-slate-500 text-sm">
+        © 2026 ADVERSE™ | Built with Tailwind & Cosmic Energy
+      </p>
+    </div>
+
+  </div>
+</footer>
+<!-- footer end -->
+    <!--- section contact end-->
+     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        once: true, 
+        duration: 1000,
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+     <script src="script.js"></script>
+  </body>
+</html>

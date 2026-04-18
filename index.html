@@ -1,0 +1,743 @@
+<!doctype html>
+<html class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  
+    <style type="text/tailwindcss">
+      :root {
+    --primary-color: #8a2be2;
+    --primary-light: #b26aff;
+    --primary-dark: #6b14c3;
+    --accent-color: #ff7b9c;
+    --text-light: #ffffff;
+    --text-muted: #c3c3e6;
+    --background-dark: #0a0a23;
+    --background-darker: #050514;
+    --card-bg: rgba(25, 25, 65, 0.7);
+    --border-color: rgba(138, 43, 226, 0.3);
+    --glass-bg: rgba(25, 25, 65, 0.2);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.36);
+      }
+      @theme {
+        --color-clifford: #da373d;
+        --color-primary: #8a2be2;
+        --breakpoint-2xl: 1320px;
+        --color-darker: #0a0a23;
+        --color-secondary:#6474Bb;
+    
+      }
+
+      @utility container {
+      margin-inline: auto;
+      padding-inline: 1rem;
+    }
+
+  html, body {
+    cursor: none;
+  }
+ 
+
+    body{
+      font-family:'Outfit', sans-serif;
+      background:#050514;
+    }
+    .navbar-fixed{
+      position: fixed;
+      z-index: 9999;
+      /*background-color:rgba(22, 21, 21, 0.1);*/
+      background-color:transparent;
+      backdrop-filter: blur(5px);
+      box-shadow: inset 0 -1px 0 0 rgba(70, 69, 69, 0.2);
+    }
+    .hamburger-active >span:nth-child(1){
+      transform: rotate(45deg);
+    }
+    .hamburger-active >span:nth-child(2){
+      opacity: 0;
+    }
+    .hamburger-active >span:nth-child(3){
+      transform: rotate(-45deg);
+    }
+    .cosmic-bg {
+  background:
+    radial-gradient(circle at 70% 60%, rgba(140, 82, 255, 0.15), transparent 84%),
+    radial-gradient(circle at 65% 60%, rgba(88, 101, 242, 0.12), transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(2, 2, 2, 0.08), transparent 40%),
+    linear-gradient(180deg, #05010f 0%, #070114 40%, #04010a 100%);
+}
+.primary-btn{
+  background: linear-gradient(45deg, var(--primary-dark), var(--primary-color));
+    color: var(--text-light);
+    box-shadow: 0 4px 15px rgba(138, 43, 226, 0.4);
+}
+.section-dark {
+  background: linear-gradient(180deg, #05010f 0%, #070114 100%);
+}
+
+.section-gradient {
+  background: linear-gradient(135deg, #0a0a23 0%, #120a35 100%);
+}
+
+.section-glow {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(138,43,226,0.2), transparent 60%),
+    linear-gradient(180deg, #04010a 0%, #0b0520 100%);
+}
+
+.section-soft {
+  background: linear-gradient(180deg, #070114 0%, #0a0a23 100%);
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skill-card{
+  background: rgba(25,25,65,0.6);
+  padding: 2rem;
+  text-align: center;
+  border-radius: 1rem;
+  border: 1px solid rgba(138,43,226,0.3);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+}
+
+.skill-card:hover{
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(138,43,226,0.5);
+  border-color: var(--primary-color);
+}
+
+.journey-card{
+  background: rgba(25,25,65,0.5);
+  padding: 1.8rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(138,43,226,0.3);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+}
+
+.journey-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(138,43,226,0.4);
+  border-color: var(--primary-color);
+}
+
+
+.cert-card {
+  background: #16112b;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(168,85,247,0.2);
+  transition: 0.3s ease;
+}
+.cert-card:hover {
+  border-color: #a855f7;
+  transform: translateY(-6px);
+}
+
+.typing-text::after {
+  content: "";
+  animation: typing 12s infinite;
+  border-right: 3px solid #a78bfa; /* Warna kursor violet */
+  padding-right: 5px;
+}
+
+
+    </style>
+  </head>
+  <body>
+<canvas id="cursor-trail" class="fixed top-0 left-0 w-full h-full pointer-events-none z-[9999]"></canvas>
+<div class="cursor-dot fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-violet-400 rounded-full pointer-events-none z-[10000]"></div>
+  <!-- header start-->
+<header class="absolute top-0 left-0 w-full bg-transparent flex items-center z-10">
+<div class="container">
+  <div class="flex items-center justify-between relative">
+    <div class="px-4">
+      <a href="#home" class="text-bold text-primary text-lg block py-6">ADVERSE™</a>
+    </div>
+    <div class="flex item-center px-4">
+      <button id="hamburger" name="hamburger" type="button" class="block absolute right-4 lg:hidden -my-5">
+        <span class="w-[30px] h-[2px] my-2 block bg-primary origin-top-left  transition duration-300 ease-in-out"></span>
+        <span class="w-[30px] h-[2px] my-2 block bg-primary transition duration-300 ease-in-out"></span>
+        <span class="w-[30px] h-[2px] my-2 block bg-primary origin-bottom-left transition duration-300 ease-in-out"></span>
+      </button>
+      <nav id="nav-menu" class="hidden fixed top-18 right-0 h-screen w-screen
+      bg-black/90 backdrop-blur shadow-lg z-[9999]  lg:block lg:static lg:h-auto lg:w-auto
+      lg:bg-transparent lg:shadow-none lg:static">
+        <ul class="block pt-32 lg:flex lg:pt-0 text-white">
+          <li class="group">
+            <a href="#home" class="flex justify-center text-base py-2 mx-8 lg:mx-5  group-hover:text-primary">Home</a>
+          </li>
+          <li class="group">
+            <a href="#about" class="flex justify-center text-base py-2 mx-8 lg:mx-5  group-hover:text-primary">About</a>
+          </li>
+          <li class="group">
+            <a href="#journey" class="flex justify-center text-base py-2 mx-8 lg:mx-5  group-hover:text-primary">Journey</a>
+          </li>
+          <li class="group">
+            <a href="#skill" class="flex justify-center text-base py-2 mx-8 lg:mx-5  group-hover:text-primary">Skill</a>
+          </li>
+          <li class="group">
+            <a href="#certificate" class="flex justify-center text-base  py-2 mx-8  lg:mx-5  group-hover:text-primary">Certificate</a>
+          </li>
+          <li class="group">
+            <a href="#project" class="flex justify-center text-base py-2 mx-8 lg:mx-5 group-hover:text-primary">Project</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+</header>
+   <!-- header end-->
+    <!-- hero section start-->
+    <section id="home" class="pt-0 lg:pt-0 cosmic-bg">
+        <div class="container">
+            <div class="flex flex-wrap  lg:ml-10 h-screen">
+                <div class="w-full self-center px-4 lg:w-1/2 lg:pt-30 text-center lg:text-left">
+                    <h1 class="text-base font-semibold text-violet-500 md:text-xl lg:text-2xl">My Digital Space
+                         <span class="block font-bold  text-white text-4xl mt-1 lg:text-5xl">Addy Muhamad</span>
+                        </h1>
+                    <h2 class="mb-5 text-lg font-medium lg:text-2xl text-violet-200 "><span class="typing-text"></span></h2>
+                    <p class="font-medium text-slate-400 mb-10 leading-relaxe">
+                      <span>Shaping quiet digital worlds from lines of code,</span>
+                        <span class="lg:block"> where logic flows like light through invisible systems,</span>
+                        <span class="lg:block"> and every interaction leaves a soft trace of purpose  </span>
+                         <span class="lg:block"> and endlessly becoming. </span>
+                      
+                      </p>
+                    <a href="https://wa.me/6285861864228??text=Halo%20saya%20tertarik%20dengan%20jasa%20Anda" class="text-based text-white primary-btn py-3 px-8
+                    rounded-full  hover:shdow-lg hover:opacity-80 transition duration-300 ease-in-out">Let’s Connect</a>
+                </div>
+            <div class="hidden lg:block self-end px-4 lg:w-1/2">
+              <div class="relative lg:mt-0 lg:right-0">
+                <img src="img/addy.png" alt="foto-profil" class="-mt-20 mx-auto max-w-full">
+              </div>
+            </div>
+            </div>
+        </div>
+    </section>
+     <!-- hero section end-->
+
+     <!-- about section start-->
+     <section id="about" class="section-soft pb-10 pt-10 lg:pb-32 lg:pt-36 ">
+      <div class="container mx-auto px-4 max-w-3xl text-center">
+    
+          <h3 class="font-semibold text-primary text-2xl mb-6 lg:text-4xl lg:pt-10 fade-in">About me</h3>
+          <p class="font-medium text-base text-slate-500 lg:text-lg mb-5
+           fade-in">I am a web-based information system developer with an interest and experience as a Full-Stack Web Developer. I possess skills in web application design and development, database management, and understanding of system workflows. I am experienced in working on user requirement–based system development projects and ready to develop effective digital solutions.
+          <div class="flex justify-center items-center flex-wrap gap-4 fade-in">
+          <!-- instagram -->
+          <a href="https://www.instagram.com/addymuhamad_12/" target="_blank" class="w-9 h-9 mr-3 rounded-full text-slate-400 flex justify-center items-center border border-slate-300 hover:border-primary hover:bg-primary hover:text-white">
+            <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="20" class="fill-current">
+              <title>Instagram</title>
+              <path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+          </a>
+          <!-- WhasApp -->
+          <a href="https://wa.me/6285861864228" target="_blank" class="w-9 h-9 mr-3 rounded-full text-slate-400 flex justify-center items-center border border-slate-300 hover:border-primary hover:bg-primary hover:text-white">
+            <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="20" class="fill-current"><title>WhatsApp</title><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          </a>
+          <!-- Github -->
+          <a href="https://github.com/mprdyi" target="_blank" class="w-9 h-9 mr-3 rounded-full text-slate-400 flex justify-center items-center border border-slate-300 hover:border-primary hover:bg-primary hover:text-white">
+            <svg role="img" width="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="fill-current"><title>GitHub</title><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <!-- Facebook -->
+          <a href="" target="_blank" class="w-9 h-9 mr-3 rounded-full text-slate-400 flex justify-center items-center border border-slate-300 hover:border-primary hover:bg-primary hover:text-white">
+            <svg role="img"  width="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="fill-current"><title>Facebook</title><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>  
+          </a>
+          <!-- Twitter -->
+          <a href="" target="_blank" class="w-9 h-9 mr-3 rounded-full text-slate-400 flex justify-center items-center border border-slate-300 hover:border-primary hover:bg-primary hover:text-white">
+            <svg role="img" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg" class="fill-current"><title>X</title><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>
+          </a>
+          </div>
+        </div>
+        </div>
+      </div>
+     </section>
+     <!--- about section end-->
+
+     <!-- section education & experience start-->
+      <section id="journey" class="pb-5 pt-5 lg:pb-32 lg:pt-36 section-gradient">
+        
+        <div class="container">
+
+          <div class="text-center mb-16 fade-in">
+            <h4 class="text-primary font-semibold text-3xl mb-3">Journey</h4>
+            <p class="text-slate-400">Education & professional experience.</p>
+          </div>
+
+          <!-- TAB BUTTON -->
+          <div class="flex justify-center mb-12 fade-in">
+            <div class="bg-[rgba(25,25,65,0.6)] p-2 rounded-full border border-[rgba(138,43,226,0.3)] flex gap-2">
+
+              <button id="btn-experience"
+                class="tab-btn px-6 py-2 rounded-full text-white bg-primary transition">
+                Experience
+              </button>
+
+              <button id="btn-education"
+                class="tab-btn px-6 py-2 rounded-full text-slate-400 transition">
+                Education
+              </button>
+
+            </div>
+          </div>
+
+          <!-- EXPERIENCE CONTENT -->
+          <div id="content-experience"
+            class="grid md:grid-cols-2 gap-8 fade-in">
+            <!-- Card 1 -->
+            <div class="journey-card">
+              <h4 class="text-lg font-semibold text-violet-400">Freelance IT Tutor (Web Development)</h4>
+              <p class="text-slate-400 text-sm">Present</p>
+              <p class="text-slate-300 mt-3 text-sm">
+               Developed and delivered basic web programming training (HTML, CSS, PHP); guided website layout design, 
+               backend logic, database fundamentals, and assisted in debugging student projects.
+              </p>
+            </div>
+            <!-- Card 2 -->
+            <div class="journey-card">
+              <h4 class="text-lg font-semibold text-violet-400">Informatics Teacher (PPL)</h4>
+              <p class="text-slate-400 text-sm">1 Semester - Dec 2025</p>
+              <p class="text-slate-300 mt-3 text-sm">
+                Designed and delivered Informatics lessons at SMA 9 Cirebon; supervised tutoring sessions; 
+                served as duty teacher (student supervision, library, laboratory, and lobby); 
+                and managed student grade records.
+              </p>
+            </div>
+            <!-- Card 3 -->
+            <div class="journey-card">
+              <h4 class="text-lg font-semibold text-violet-400">Additional Work Experience</h4>
+              <p class="text-slate-400 text-sm">2022 | 2025 </p>
+              <p class="text-slate-300 mt-3 text-sm">
+               Former Waiter (PT Champ Resto – Gokana, 2022) and Warehouse Staff (Shopee Express, 2025) with strong teamwork, 
+               attention to detail, and ability to perform under pressure.
+              </p>
+            </div>
+            <!-- Card 4 -->
+            <div class="journey-card">
+              <h4 class="text-lg font-semibold text-violet-400">Web Development Internship</h4>
+              <p class="text-slate-400 text-sm">3 Month 2020</p>
+              <p class="text-slate-300 mt-3 text-sm">
+              Completed an academic web development internship at AMIK Bina Nusantara Cirebon, 
+              building and implementing websites under structured supervision.
+              </p>
+            </div>
+          </div>
+
+          <!-- EDUCATION CONTENT -->
+          <div id="content-education"
+            class="grid md:grid-cols-2 gap-8 hidden fade-in">
+            <!-- Card 1 -->
+            <div class="journey-card">
+              <h4 class="text-lg font-semibold text-violet-400">S1 - Institut Prima Bangsa</h4>
+              <p class="text-slate-400 text-sm">2022 - 2026</p>
+              <p class="text-slate-300 mt-3 text-sm">
+                Study Program of Informatics and Computer Engineering Education.
+              </p>
+            </div>
+            <!-- Card 2 -->
+            <div class="journey-card">
+              <h4 class="text-lg font-semibold text-violet-400">SMK - Bina Cendekia Cirebon</h4>
+              <p class="text-slate-400 text-sm">2019 - 2022</p>
+              <p class="text-slate-300 mt-3 text-sm">
+               Informatics Engineering Study Program: Software Engineering
+              </p>
+            </div>
+          </div>
+        </div>
+    </section>
+
+<section id="skill" class="pb-5 pt-10 lg:pb-32 lg:pt-36 section-glow">
+  <div class="container">
+    <div class="text-center mb-16 fade-in">
+      <h4 class="text-primary font-semibold text-3xl mb-3">Core Skills</h4>
+      <p class="text-slate-400">Technologies and tools I work with.</p>
+    </div>
+
+    <!-- MAIN SKILLS -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+
+      <!-- HTML -->
+      <div class="skill-card-animate opacity-0 translate-y-10 group bg-[#16112b] p-6 rounded-2xl text-center border border-purple-500/20 hover:border-purple-500 transition duration-300 hover:-translate-y-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" class="w-12 mx-auto mb-4 group-hover:scale-110 transition duration-300">
+        <h3 class="text-white font-semibold">HTML</h3>
+      </div>
+
+      <!-- CSS -->
+      <div class="skill-card-animate opacity-0 translate-y-10 group bg-[#16112b] p-6 rounded-2xl text-center border border-purple-500/20 hover:border-purple-500 transition duration-300 hover:-translate-y-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" class="w-12 mx-auto mb-4 group-hover:scale-110 transition duration-300">
+        <h3 class="text-white font-semibold">CSS</h3>
+      </div>
+
+      <!-- JavaScript -->
+      <div class="skill-card-animate opacity-0 translate-y-10 group bg-[#16112b] p-6 rounded-2xl text-center border border-purple-500/20 hover:border-purple-500 transition duration-300 hover:-translate-y-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" class="w-12 mx-auto mb-4 group-hover:scale-110 transition duration-300">
+        <h3 class="text-white font-semibold">JavaScript</h3>
+      </div>
+
+      <!-- PHP -->
+      <div class="skill-card-animate opacity-0 translate-y-10 group bg-[#16112b] p-6 rounded-2xl text-center border border-purple-500/20 hover:border-purple-500 transition duration-300 hover:-translate-y-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" class="w-12 mx-auto mb-4 group-hover:scale-110 transition duration-300">
+        <h3 class="text-white font-semibold">PHP</h3>
+      </div>
+
+      <!-- Laravel -->
+      <div class="skill-card-animate opacity-0 translate-y-10 group bg-[#16112b] p-6 rounded-2xl text-center border border-purple-500/20 hover:border-purple-500 transition duration-300 hover:-translate-y-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" class="w-12 mx-auto mb-4 group-hover:scale-110 transition duration-300">
+        <h3 class="text-white font-semibold">Laravel</h3>
+      </div>
+
+      <!-- MySQL -->
+      <div class="skill-card-animate opacity-0 translate-y-10 group bg-[#16112b] p-6 rounded-2xl text-center border border-purple-500/20 hover:border-purple-500 transition duration-300 hover:-translate-y-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" class="w-12 mx-auto mb-4 group-hover:scale-110 transition duration-300">
+        <h3 class="text-white font-semibold">MySQL</h3>
+      </div>
+
+      <!-- Tailwind -->
+      <div class="skill-card-animate opacity-0 translate-y-10 group bg-[#16112b] p-6 rounded-2xl text-center border border-purple-500/20 hover:border-purple-500 transition duration-300 hover:-translate-y-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" 
+     class="w-12 mx-auto mb-4 group-hover:scale-110 transition duration-300">
+        <h3 class="text-white font-semibold">Tailwind CSS</h3>
+      </div>
+
+      <!-- Python -->
+      <div class="skill-card-animate opacity-0 translate-y-10 group bg-[#16112b] p-6 rounded-2xl text-center border border-purple-500/20 hover:border-purple-500 transition duration-300 hover:-translate-y-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="w-12 mx-auto mb-4 group-hover:scale-110 transition duration-300">
+        <h3 class="text-white font-semibold">Python</h3>
+      </div>
+
+    </div>
+
+    <!-- EXTRA SKILLS -->
+    <div id="extra-skills" class="hidden grid grid-cols-2 md:grid-cols-4 gap-6 mt-6">
+
+      <!-- Bootstrap -->
+      <div class="skill-card-animate opacity-0 translate-y-10 group bg-[#16112b] p-6 rounded-2xl text-center border border-purple-500/20 hover:border-purple-500 transition duration-300 hover:-translate-y-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" class="w-12 mx-auto mb-4 group-hover:scale-110 transition duration-300">
+        <h3 class="text-white font-semibold">Bootstrap</h3>
+      </div>
+
+      <!-- jQuery -->
+      <div class="skill-card-animate opacity-0 translate-y-10 group bg-[#16112b] p-6 rounded-2xl text-center border border-purple-500/20 hover:border-purple-500 transition duration-300 hover:-translate-y-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jquery/jquery-original.svg" class="w-12 mx-auto mb-4 group-hover:scale-110 transition duration-300">
+        <h3 class="text-white font-semibold">jQuery</h3>
+      </div>
+
+      <!-- Git -->
+      <div class="skill-card-animate opacity-0 translate-y-10 group bg-[#16112b] p-6 rounded-2xl text-center border border-purple-500/20 hover:border-purple-500 transition duration-300 hover:-translate-y-2">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" class="w-12 mx-auto mb-4 group-hover:scale-110 transition duration-300">
+        <h3 class="text-white font-semibold">Git</h3>
+      </div>
+
+      <!-- GitHub -->
+      <div class="skill-card-animate opacity-0 translate-y-10 group bg-[#16112b] p-6 rounded-2xl text-center border border-purple-500/20 hover:border-purple-500 transition duration-300 hover:-translate-y-2">
+       <div class="w-14 h-14 mx-auto mb-4 flex items-center justify-center bg-white rounded-full">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" class="w-8">
+      </div>
+        <h3 class="text-white font-semibold">GitHub</h3>
+      </div>
+
+      <!-- API -->
+      <div class="skill-card-animate opacity-0 translate-y-10 group bg-[#16112b] p-6 rounded-2xl text-center border border-purple-500/20 hover:border-purple-500 transition duration-300 hover:-translate-y-2">
+        <img src="https://cdn-icons-png.flaticon.com/512/2165/2165004.png" class="w-12 mx-auto mb-4 group-hover:scale-110 transition duration-300">
+        <h3 class="text-white font-semibold">API Integration</h3>
+      </div>
+
+    </div>
+
+    <!-- BUTTON -->
+    <div class="text-center mt-10 fade-in">
+      <button id="toggleSkills"
+        class="px-6 py-2 rounded-full border border-purple-500 text-purple-400 hover:bg-purple-500 hover:text-white transition duration-300">
+        See More
+      </button>
+    </div>
+
+  </div>
+</section>
+    <!--- section about end-->
+
+    <!-- section certificate start-->
+  <section id="certificate" class="pb-5 pt-10 lg:pb-32 lg:pt-36 section-dark">
+  <div class="container">
+    <div class="text-center mb-16 fade-in">
+      <h4 class="text-primary font-semibold text-3xl mb-3">Certificates</h4>
+      <p class="text-slate-400">Proof of continuous learning.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 fade-in">
+
+      <div class="bg-[rgba(25,25,65,0.5)] p-6 rounded-xl border border-[rgba(138,43,226,0.3)] backdrop-blur">
+        <h3 class="text-white font-semibold">3rd Place Web Design</h3>
+        <p class="text-slate-400 text-sm mt-2">General level at UMC Cirebon 2025.</p>
+          <button class="openModal text-purple-400 text-sm"
+          data-title="3rd Place Web Design"
+          data-description="Built using pure HTML, CSS, and Vanilla JavaScript (no frameworks, no libraries)."
+          data-image="img/certificate/web-design.png">
+          View Certificate →
+        </button>
+      </div>
+
+      <div class="bg-[rgba(25,25,65,0.5)] p-6 rounded-xl border border-[rgba(138,43,226,0.3)] backdrop-blur">
+        <h3 class="text-white font-semibold">Full-Stack Web Course</h3>
+        <p class="text-slate-400 text-sm mt-2">Completed Courses at luar sekolah 2024.</p>
+        <button class="openModal text-purple-400 text-sm"
+          data-title="Full-Stack Web Course"
+          data-description="Built a shoe store web application using UI/UX design principles, MySQL 
+          database, PHP Native, and jQuery. Achieved a final score of 95/100."
+          data-image="img/certificate/c-fullstuck.png">
+          View Certificate →
+        </button>
+      </div>
+
+      <div class="bg-[rgba(25,25,65,0.5)] p-6 rounded-xl border border-[rgba(138,43,226,0.3)] backdrop-blur">
+        <h3 class="text-white font-semibold">Laravel Basic Course</h3>
+        <p class="text-slate-400 text-sm mt-2">Completed Laravel Course at CodePolitan 2025.</p>
+        <button class="openModal text-purple-400 text-sm"
+          data-title="Laravel Basic Course"
+          data-description="Completed a basic Laravel course covering MVC architecture, routing, Blade, API Integration, and CRUD development."
+          data-image="img/certificate/c-laravel.png">
+          View Certificate →
+        </button>
+      </div>
+      </div>
+
+    <!-- EXTRA CERTIFICATES (Hidden) -->
+    <div id="extraCertificates" class="hidden grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8 fade-in">
+
+      <!-- Duplicate this block for remaining 7 certificates -->
+      <div class="cert-card opacity-0 translate-y-10">
+        <h3 class="text-white font-semibold mb-2">Google IT Support – Networking</h3>
+          <p class="text-slate-400 text-sm mb-4">Completed a course on Coursera 2023.</p>
+            <button class="openModal text-purple-400 text-sm"
+              data-title="Google IT Support – Networking"
+              data-description="Learned fundamental concepts of computer networking including TCP/IP, DNS, routing, network protocols, troubleshooting connectivity issues, and basic network security principles."
+              data-image="img/certificate/c-jarkom.png">
+              View Certificate →
+            </button>
+       </div>
+      <div class="cert-card opacity-0 translate-y-10">
+        <h3 class="text-white font-semibold mb-2">Google IT Support – Technical Support</h3>
+          <p class="text-slate-400 text-sm mb-4">Completed a course on Coursera 2023.</p>
+            <button class="openModal text-purple-400 text-sm"
+              data-title="Google IT Support – Technical Support"
+              data-description="Studied core IT support concepts such as hardware components, troubleshooting methodology, 
+              customer support best practices, and basic system administration.."
+              data-image="img/certificate/c-it-support.png">
+              View Certificate →
+          </button>
+      </div>
+      <div class="cert-card opacity-0 translate-y-10">
+        <h3 class="text-white font-semibold mb-2">Google IT Support – Operating Systems</h3>
+        <p class="text-slate-400 text-sm mb-4">Completed a course on Coursera 2023.</p>
+        <button class="openModal text-purple-400 text-sm"
+          data-title="Google IT Support – Operating Systems"
+          data-description="Learned operating system fundamentals including Windows and Linux system management, 
+          file systems, command-line usage, user permissions, and process management."
+           data-image="img/certificate/c-it-support2.png">
+          View Certificate →
+        </button>
+      </div>
+    </div>
+    <!-- BUTTON -->
+    <div class="text-center mt-12 fade-in">
+      <button id="toggleCertificates"
+        class="px-6 py-2 rounded-full border border-purple-500 text-purple-400 hover:bg-purple-500 hover:text-white transition duration-300">
+        See More
+      </button>
+    </div>
+  </div>
+</section>
+  
+
+<!-- MODAL -->
+<div id="certificateModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center opacity-0 pointer-events-none transition duration-300 z-50">
+  <div class="bg-[#16112b] rounded-2xl w-[90%] max-w-xl p-8 relative transform scale-95 transition duration-300" id="modalContent">
+    <button id="closeModal" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">
+      ✕
+    </button>
+    <h3 id="modalTitle" class="text-white text-xl font-semibold mb-4"></h3>
+      <img id="modalImage" src="" class="rounded-lg mb-4">
+        <p id="modalDescription" class="text-slate-400 text-sm"></p>
+   </div>
+</div>
+
+
+  <!-- section porto start-->
+    <section id="project" class="pb-5 pt-10 lg:pb-32 lg:pt-36 bg-slate-950">
+      <div class="container">
+        <div class="w-full px-4 fade-in">
+          <div class="max-w-xl mx-auto text-center mb-16">
+            <h4 class="font-semibold text-3xl text-primary mb-2">
+              Selected Works
+          </div>
+        </div>
+    
+        <div class="flex flex-wrap">
+          <div class="w-full px-4 lg:w-1/3 fade-in">
+            <div class="bg-slate-800/40 rounded-xl shadow-lg mb-10 overflow-hidden border border-slate-700 backdrop-blur-sm hover:border-violet-500 transition duration-300">
+              <div class="relative group overflow-hidden">
+              <img src="img/project/absensi.png"  alt="Project Thumbnail" class="w-full transition duration-500 ease-in-out hover:scale-105 group-hover:blur-[2px]">
+               <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div class="bg-violet-500 text-white px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer shadow-xl transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                  <span class="text-sm font-semibold"><a href="detail.html" target="_blank">Preview</a></span>
+                </div>
+              </div>
+              </div>
+              <div class="py-8 px-6">
+               <h3 class="text-xl font-semibold text-white hover:text-violet-400 transition duration-300 mb-3">Face-Recognition Attendance</h3>
+               <p class="mb-6 font-medium text-slate-400 text-base leading-relaxed">Real-time system featuring WhatsApp notification, auto-backup, tardiness leaderboard, and instant recap Attendance.</p>
+                <div class="flex flex-wrap gap-2">
+                <span class="rounded-full bg-violet-500/10 border border-violet-500/20 px-3 py-1 text-xs font-medium text-violet-400">Live Tracking</span>
+                <span class="rounded-full bg-violet-500/10 border border-violet-500/20 px-3 py-1 text-xs font-medium text-violet-400">Automation</span>
+                <span class="rounded-full bg-violet-500/10 border border-violet-500/20 px-3 py-1 text-xs font-medium text-violet-400">API</span>
+              </div>
+              </div>
+            </div>
+          </div>
+          <div class="w-full px-4 lg:w-1/3 fade-in">
+            <div class="bg-slate-800/40 rounded-xl shadow-lg mb-10 overflow-hidden border border-slate-700 backdrop-blur-sm hover:border-violet-500 transition duration-300">
+              <div class="relative group overflow-hidden">
+             <img src="img/project/cirebon.png" alt="Project Thumbnail" class="w-full transition duration-500 ease-in-out hover:scale-105 group-hover:blur-[2px]">
+               <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div class="bg-violet-500 text-white px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer shadow-xl transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                  <span class="text-sm font-semibold"><a href="https://mprdyi.github.io/WEB-DESIGN-KACIREBONAN/" target="_blank">Preview</a></span>
+                </div>
+              </div>
+              </div>
+              <div class="py-8 px-6">
+               <h3 class="text-xl font-semibold text-white hover:text-violet-400 transition duration-300 mb-3">Cirebon’s heritage</h3>
+               <p class="mb-6 font-medium text-slate-400 text-base leading-relaxed">Explore Cirebon’s rich heritage, tourism, and culinary delights through a hand-crafted vanilla web experience.</p>
+                <span  class="rounded-full bg-violet-500/10 border border-violet-500/20 px-3 py-1 text-xs font-medium text-violet-400">Pure Vanilla Web-craft</span>
+              </div>
+            </div>
+          </div>
+          <div class="w-full px-4 lg:w-1/3 fade-in">
+          <div class="bg-slate-800/40 rounded-xl shadow-lg mb-10 overflow-hidden border border-slate-700 backdrop-blur-sm hover:border-violet-500 transition duration-300">
+            <div class="relative group overflow-hidden">
+              <img src="img/project/iot.png" alt="Project Thumbnail" class="w-full transition duration-500 ease-in-out group-hover:scale-105 group-hover:blur-[2px]">
+              <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div class="bg-violet-500 text-white px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer shadow-xl transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                  <span class="text-sm font-semibold"> Preview</span>
+                </div>
+              </div>
+            </div>
+            <div class="py-8 px-6">
+              <h3 class="text-xl font-semibold text-white hover:text-violet-400 transition duration-300 mb-3"> Meal Matic Feeder APP</h3>
+              <p class="mb-6 font-medium text-slate-400 text-base leading-relaxed">IoT Bird Feeder: Android-ESP32 integration featuring auto-refill, HX711 weight sensors, remote control, and data history.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded-full bg-violet-500/10 border border-violet-500/20 px-3 py-1 text-xs font-medium text-violet-400">IOT</span>
+                <span class="rounded-full bg-violet-500/10 border border-violet-500/20 px-3 py-1 text-xs font-medium text-violet-400">ESP32</span>
+                <span class="rounded-full bg-violet-500/10 border border-violet-500/20 px-3 py-1 text-xs font-medium text-violet-400">MQTT</span>
+                <span class="rounded-full bg-violet-500/10 border border-violet-500/20 px-3 py-1 text-xs font-medium text-violet-400">Android</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </section>
+    <!--- section port end-->
+
+    <!-- section contact start-->
+     <section id="contact" class="pb-20 pt-20 lg:pb-32 lg:pt-36 cosmic-bg fade-in">
+  <div class="container text-center">
+    <h4 class="text-primary font-semibold text-3xl mb-6">Let’s Work Together</h4>
+    <p class="text-slate-400 mb-10 max-w-xl mx-auto">
+      Interested in collaboration, freelance work, or tech discussion?
+      Let’s connect and build something meaningful.
+    </p>
+    <a href="https://wa.me/6285861864228??text=Halo%20saya%20tertarik%20dengan%20jasa%20Anda" class="primary-btn px-8 py-4 rounded-full text-lg">
+      Contact Me
+    </a>
+  </div>
+</section>
+<!-- footer start -->
+<footer class="relative section-dark border-t border-[rgba(138,43,226,0.3)] fade-in">
+  <div class="container py-16">
+    <div class="grid md:grid-cols-3 gap-10 text-center md:text-left">
+
+      <!-- Brand -->
+      <div>
+        <h2 class="text-2xl font-bold text-violet-400 mb-4">ADVERSE™</h2>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Shaping quiet digital worlds from lines of code,
+          where logic meets creativity in a cosmic flow.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="text-white font-semibold mb-4">Quick Links</h3>
+        <ul class="space-y-2 text-slate-400 text-sm">
+          <li><a href="#home" class="hover:text-violet-400 transition">Home</a></li>
+          <li><a href="#about" class="hover:text-violet-400 transition">About</a></li>
+          <li><a href="#journey" class="hover:text-violet-400 transition">Journey</a></li>
+          <li><a href="#skill" class="hover:text-violet-400 transition">Skills</a></li>
+          <li><a href="#project" class="hover:text-violet-400 transition">Projects</a></li>
+        </ul>
+      </div>
+
+      <!-- Social -->
+      <div>
+        <h3 class="text-white font-semibold mb-4">Connect</h3>
+        <div class="flex justify-center md:justify-start gap-4">
+          <a href="https://www.instagram.com/addymuhamad_12/" class="w-10 h-10 flex items-center justify-center rounded-full 
+          bg-[rgba(25,25,65,0.6)] border border-[rgba(138,43,226,0.3)]
+          hover:bg-primary transition duration-300">
+            <span class="text-white text-sm">IG</span>
+          </a>
+
+          <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full 
+          bg-[rgba(25,25,65,0.6)] border border-[rgba(138,43,226,0.3)]
+          hover:bg-primary transition duration-300">
+            <span class="text-white text-sm">GH</span>
+          </a>
+
+          <a href="https://wa.me/6285861864228??text=Halo%20saya%20tertarik%20dengan%20jasa%20Anda" class="w-10 h-10 flex items-center justify-center rounded-full 
+          bg-[rgba(25,25,65,0.6)] border border-[rgba(138,43,226,0.3)]
+          hover:bg-primary transition duration-300">
+            <span class="text-white text-sm">WA</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="mt-12 pt-6 border-t border-[rgba(138,43,226,0.2)] text-center">
+      <p class="text-slate-500 text-sm">
+        © 2026 ADVERSE™ | Built with Tailwind & Cosmic Energy
+      </p>
+    </div>
+
+  </div>
+</footer>
+<!-- footer end -->
+    <!--- section contact end-->
+     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        once: true, 
+        duration: 1000,
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+     <script src="script.js"></script>
+  </body>
+</html>
